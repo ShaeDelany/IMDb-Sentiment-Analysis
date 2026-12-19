@@ -46,7 +46,7 @@ Each word is represented by a 50-dimensional vector that encodes information tha
 
 To explore the representation of the GloVe embeddings, I sampled 1,500 training reviews and averaged their available word embeddings. I then applied PCA to reduced these 50-dimensional vectors to two dimensions and plotted the reviews according to their positive or negative label. 
 
-![PCA visualization of averaged GloVe review embeddings](figures/pca.png)
+![PCA visualization of averaged GloVe review embeddings](figures/PCA.png)
 
 This visualization is a way to explore is the two classes form distinct groups in the embedding space. Averaging removes word order, and reducing the vectors to two dimensions discards information, so the overlap between the classes is not surprising. Also note that PCA is only for visualization purposed and it is not used as an input to any of our models. It just helps use understand the GloVe representations used by the numeral networks. 
 
@@ -67,9 +67,11 @@ This model allows each token to directly interact with other tokens in a sequenc
 $$ 
 Q = XW_Q, \qquad K=XW_K, \qquad V=XW_V
 $$
+
 $$
-A=\operatorname{softmax}\left(\frac{QK^T}{\sqrt{h}}\right)
+A = \operatorname{softmax}\left(\frac{QK^{\top}}{\sqrt{h}}\right)
 $$
+
 $$
 Y=AV
 $$
@@ -108,19 +110,13 @@ But overall accuracy doesn't reveal what kinds of mistakes the models may make. 
 
 ![Confusion matrices for the three models](figures/confusion_matrices.png)
 
-Comparing these outcomes helps determine whether a model is more likely to misclassify positive and negative reviews. Below are a few interesting examples found from our models.
+Comparing these outcomes helps determine whether a model is more likely to misclassify positive and negative reviews. Below are a few interesting examples found from our models:
 
-**Logistic Regression False Positive:** "I enjoyed the beautiful scenery in this movie the first time i saw it when i was dunderklumpen is kind of cute for kiddies in a corny way it reminded me of hrpuffinstuff on sat mornings its swedish backdrops make it easy on the eyes don't expect older kids to be interested as the live action animation is way behind the times and most older kids will get bored this is definitely an under age set movie and a nice bit of memories for those of us who were little kids in"
+- **False Positive:** "I enjoyed the beautiful scenery in this movie the first time i saw it when i was dunderklumpen is kind of cute for kiddies in a corny way it reminded me of hrpuffinstuff on sat mornings its swedish backdrops make it easy on the eyes don't expect older kids to be interested as the live action animation is way behind the times and most older kids will get bored this is definitely an under age set movie and a nice bit of memories for those of us who were little kids in"
 
-**Logistic Regression False Negative:** "okay i think we're all agreed that michael jackson was the low point and the special effects too but please keep in mind that this was not a big budget film okay not every film gets as much of a budget as harry potter or star wars however i thought it was pretty funny altogether b nothing that would in my opinion waste your time parodies are always fun to watch and just because it wasn't big budget doesn't mean it's bad i think this was a good movie if weak at some points hope this comment helps angela"
+- **False Positive:** "i really liked this quirky movie the characters are not the bland beautiful people that show up in so many movies and on tv it has a realistic edge with a captivating story line the main title sequence alone makes this movie fun to watch"
 
-**CNN False Positive:** "i really liked this quirky movie the characters are not the bland beautiful people that show up in so many movies and on tv it has a realistic edge with a captivating story line the main title sequence alone makes this movie fun to watch"
-
-**CNN False Negative:** "now this is classic a friend of mine told me about this flick saying that it's incredibly lame stupid retarded and moronic he also said that i'd love it to my surprise i found it available from netflix and rented it at once i'm just shocked that i had never heard of it before if i could give it an eleven i would"
-
-**Self-Attention False Positive:** "i really liked this quirky movie the characters are not the bland beautiful people that show up in so many movies and on tv it has a realistic edge with a captivating story line the main title sequence alone makes this movie fun to watch"
-
-**Self-Attention False Negative:** "okay i think we're all agreed that michael jackson was the low point and the special effects too but please keep in mind that this was not a big budget film okay not every film gets as much of a budget as harry potter or star wars however i thought it was pretty funny altogether b nothing that would in my opinion waste your time parodies are always fun to watch and just because it wasn't big budget doesn't mean it's bad i think this was a good movie if weak at some points hope this comment helps angela"
+- **False Negative:** "okay i think we're all agreed that michael jackson was the low point and the special effects too but please keep in mind that this was not a big budget film okay not every film gets as much of a budget as harry potter or star wars however i thought it was pretty funny altogether b nothing that would in my opinion waste your time parodies are always fun to watch and just because it wasn't big budget doesn't mean it's bad i think this was a good movie if weak at some points hope this comment helps angela"
 
 
 ## Controlled Experiment: Long-Range Dependencies
