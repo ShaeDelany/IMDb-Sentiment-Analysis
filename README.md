@@ -136,6 +136,8 @@ The entire project can be reproduced in one Google Colab notebook. Download or o
 
 The main software packages are Python, NumPy, pandas, Matplotlib, scikit-learn, and PyTorch. 
 
+If you don't want to use Google Colab, download this repository and run these two lines of code in your terminal. 
+
 ```bash
 pip install -r requirements.txt nbconvert ipykernel
 jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=-1 IMDb_Sentiment_Analysis.ipynb
