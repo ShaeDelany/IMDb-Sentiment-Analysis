@@ -62,21 +62,7 @@ Each convolutional layer processes a word and its immediate neighbors. I origina
 
 ## Model 3: Self-Attention Network 
 
-This model allows each token to directly interact with other tokens in a sequence. This is the main difference from our convolutional neural networks where it can include those far away. This model is given an input matrix *X*, then learned linear maps create queries, heys, and value matrices. Then we find the scaled inner products to calculate the attention matrix. Softmax is applied and the we can get our attention output $Y=AV$. 
-
-$$ 
-Q = XW_Q, \qquad K=XW_K, \qquad V=XW_V
-$$
-
-$$
-A = \operatorname{softmax}\left(\frac{QK^{\top}}{\sqrt{h}}\right)
-$$
-
-$$
-Y=AV
-$$
-
-I use 3 stacked single-head self-attention blocks, then mean pooling to get the predicted probability. 
+This model allows each token to directly interact with other tokens in a sequence. This is the main difference from our convolutional neural networks where it can include those far away. This model is given an input matrix *X*, then learned linear maps create queries, heys, and value matrices - $Q = XW_Q$, $K=XW_K$, $V=XW_V$. Then we find the scaled inner products to calculate the attention matrix. Softmax is applied and the we can get our attention output $Y=AV$. I use 3 stacked single-head self-attention blocks, then mean pooling to get the predicted probability. 
 
 ```
 Word IDs → GloVe + Positional Embeddings → 3 Self-attention layers → Mean Pooling → Fully connected classification head → Positive/negative prediction
